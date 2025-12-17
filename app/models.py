@@ -2,17 +2,17 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Literal
 
-
+# Data models: trades, market prices, positions, PnL
 Side = Literal["BUY", "SELL"]
 
 
 @dataclass
 class Trade:
     trade_id: str
-    instrument: str  # e.g. "EURUSD", "UK10Y", "SP500_FUT"
-    quantity: float  # positive number
-    price: float     # trade price
-    side: Side       # "BUY" or "SELL"
+    instrument: str
+    quantity: float
+    price: float
+    side: Side
     timestamp: datetime
 
 
@@ -36,10 +36,3 @@ class PnLResult:
     realised_pnl: float
     unrealised_pnl: float
     total_pnl: float
-
-
-# Notes:
-# - Trade: a single deal done in the market
-# - MarketPrice: current market price for an instrument
-# - Position: net quantity and average entry price per instrument
-# - PnLResult: profit and loss numbers per instrument

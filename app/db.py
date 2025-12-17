@@ -7,7 +7,7 @@ from datetime import datetime
 from .models import Trade
 
 
-# Path to the SQLite database file
+# Database file path.
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "trades.db"
 
 

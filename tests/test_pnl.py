@@ -2,7 +2,7 @@ import os
 import sys
 from datetime import datetime
 
-# Ensure the project root is on the Python path
+# Add project root to sys.path
 PROJECT_ROOT = os.path.dirname(os.path.dirname(__file__))
 if PROJECT_ROOT not in sys.path:
     sys.path.append(PROJECT_ROOT)

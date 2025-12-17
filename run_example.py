@@ -2,7 +2,7 @@ import os
 import sys
 from datetime import datetime
 
-# Ensure the project root is on the Python path
+# Add project root to sys.path
 PROJECT_ROOT = os.path.dirname(os.path.dirname(__file__))
 if PROJECT_ROOT not in sys.path:
     sys.path.append(PROJECT_ROOT)
@@ -46,16 +46,16 @@ def seed_example_trades() -> None:
 
 
 def main():
-    # 1. Ensure database and table exist
+    # ensure db and table
     init_db()
 
-    # 2. Seed some example trades (idempotent because of INSERT OR REPLACE)
+    # seed example trades
     seed_example_trades()
 
-    # 3. Load trades back out of the DB
+    # load trades
     trades = fetch_all_trades()
 
-    # 4. Build positions and compute PnL
+    # build positions and compute pnl
     svc = PortfolioService()
     positions = svc.build_positions(trades)
 

@@ -35,7 +35,7 @@ class PortfolioService:
             if net_qty != 0:
                 avg_price = notional_sum[instrument] / net_qty
             else:
-                # Flat position – average price not really meaningful
+                # flat position: avg price undefined
                 avg_price = 0.0
 
             positions[instrument] = Position(
@@ -62,7 +62,7 @@ class PortfolioService:
         for instrument, position in positions.items():
             mp = market_prices.get(instrument)
             if mp is None:
-                # No current market price – skip this instrument
+                # skip if no market price
                 continue
 
             unrealised = (mp.price - position.average_price) * position.net_quantity

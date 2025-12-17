@@ -2,7 +2,7 @@ import os
 import sys
 from datetime import datetime
 
-# Ensure the project root is on the Python path
+# Add project root to sys.path
 PROJECT_ROOT = os.path.dirname(os.path.dirname(__file__))
 if PROJECT_ROOT not in sys.path:
     sys.path.append(PROJECT_ROOT)
@@ -26,9 +26,9 @@ from pydantic import BaseModel, Field
 class TradeIn(BaseModel):
     trade_id: str = Field(..., min_length=1)
     instrument: str = Field(..., min_length=1)
-    quantity: float = Field(..., gt=0)   # must be > 0
-    price: float = Field(..., gt=0)      # must be > 0
-    side: Literal["BUY", "SELL"]         # only these allowed
+    quantity: float = Field(..., gt=0)
+    price: float = Field(..., gt=0)
+    side: Literal["BUY", "SELL"]
 
 
 class TradeOut(BaseModel):
@@ -67,7 +67,7 @@ def create_trade(t: TradeIn):
         instrument=t.instrument,
         quantity=t.quantity,
         price=t.price,
-        side=t.side,  # keep simple for now
+        side=t.side,
         timestamp=datetime.now(timezone.utc),
     )
     insert_trade(trade)
@@ -112,7 +112,7 @@ def pnl() -> List[Dict]:
     svc = PortfolioService()
     positions = svc.build_positions(trades)
 
-    # For now: hard-code market prices (next step we’ll store prices too)
+    # temporary hard-coded market prices
     market_prices = {
         "EURUSD": MarketPrice(
             instrument="EURUSD",
