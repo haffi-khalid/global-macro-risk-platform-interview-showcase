@@ -1,70 +1,101 @@
 # Global Macro Risk & PnL Platform (MVP)
 
-A small, end-to-end backend prototype for storing trades, aggregating positions, and calculating PnL for a simple global macro-style portfolio.
+A small end-to-end backend system for ingesting trades, aggregating positions, and calculating unrealised PnL for a simple global macro-style portfolio.
 
-Built to demonstrate:
-- Python OOP design (domain models + service layer)
-- SQL persistence (SQLite)
-- REST API (FastAPI)
-- Input validation and clean API contracts
-- Basic financial domain logic (positions, weighted average price, unrealised PnL)
+This project is intended to demonstrate clean Python design, correct financial logic, and the ability to build a realistic backend service similar to those used in financial services and alternative investment environments.
 
-## What it does
+---
 
-- Store trades via API (`POST /trades`) into SQLite
-- Retrieve trades (`GET /trades`)
-- Aggregate positions (`GET /positions`)
-- Compute unrealised PnL (`GET /pnl`) using a market price snapshot
+## Overview
 
-> Note: realised PnL is currently `0.0` (MVP). Next step is implementing close-out logic and storing market prices in DB.
+The system allows trades to be submitted via a REST API, stored in a relational database, and aggregated into portfolio positions. Unrealised PnL is calculated using a market price snapshot and exposed through the API.
 
-## Tech stack
+The focus of this MVP is correctness, clarity, and maintainability rather than scale or performance.
+
+---
+
+## Features
+
+- Trade ingestion via REST API
+- SQLite-backed persistence layer
+- Position aggregation with weighted average pricing
+- Unrealised PnL calculation
+- Input validation and clear error handling
+- Interactive API documentation using Swagger
+- Unit tests for core PnL logic
+
+> Realised PnL is intentionally out of scope for this version.
+
+---
+
+## Tech Stack
 
 - Python
 - FastAPI + Uvicorn
-- SQLite (local persistence)
+- SQLite
 - Pytest
 
-## Project structure
+---
+
+## Project Structure
 
 ```text
 global-macro-risk-platform/
 ├── app/
-│   ├── models.py        # Trade, Position, PnLResult
-│   ├── services.py      # PortfolioService (positions + PnL)
-│   ├── db.py            # SQLite init/insert/fetch
+│   ├── models.py        # Domain models (Trade, Position, PnLResult)
+│   ├── services.py      # PortfolioService (positions + PnL logic)
+│   ├── db.py            # SQLite initialisation and queries
 │   └── api/
-│       └── main.py      # FastAPI endpoints
+│       └── main.py      # FastAPI application and endpoints
 ├── tests/
-│   └── test_pnl.py
-├── run_example.py
+│   └── test_pnl.py      # Unit tests
+├── run_example.py       # Local execution example
 ├── requirements.txt
 └── README.md
+```
 
-Setup
-1) Create and activate virtual environment
+---
 
-Windows (PowerShell):
+## Setup
 
+### Create and activate a virtual environment
+
+**Windows (PowerShell)**
+
+```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
+```
 
-2) Install dependencies
+### Install dependencies
+
+```powershell
 pip install -r requirements.txt
+```
 
-Run the API
+---
+
+## Running the API
+
+```powershell
 python -m uvicorn app.api.main:app --reload
+```
 
+Once running, the API documentation is available at:
 
-Open Swagger docs:
-
+```
 http://127.0.0.1:8000/docs
+```
 
-Example API usage
-Create a trade
+---
 
-POST /trades
+## Example API Usage
 
+### Create a trade
+
+**POST /trades**
+
+```json
 {
   "trade_id": "T200",
   "instrument": "EURUSD",
@@ -72,28 +103,42 @@ POST /trades
   "price": 1.11,
   "side": "BUY"
 }
+```
 
-View portfolio PnL
+### View portfolio PnL
 
-GET /pnl
+**GET /pnl**
 
-Returns unrealised PnL based on current market snapshot.
+Returns unrealised PnL based on the current market price snapshot.
 
-Next improvements
+---
 
-Store market prices in DB (POST /prices) and use those for PnL
+## Validation Rules
 
-Implement realised PnL (trade close-outs)
+The API enforces basic business rules:
 
-Add exposure limits per strategy / asset class
+- Quantity must be greater than zero
+- Price must be greater than zero
+- Side must be either `"BUY"` or `"SELL"`
 
-Add more tests (DB layer + API tests)
+Invalid inputs return a `422` response with a descriptive validation error.
 
-Dockerfile for easy deployment
+---
 
+## Testing
 
-3) Make sure `requirements.txt` includes your packages
-Run:
+Unit tests cover the core position aggregation and PnL calculation logic.
 
 ```powershell
-pip freeze > requirements.txt
+pytest
+```
+
+---
+
+## Future Improvements
+
+- Persist market prices in the database
+- Implement realised PnL and trade close-out logic
+- Support short positions and SELL trades
+- Add exposure limits per instrument or asset class
+- Containerise the service for deployment
